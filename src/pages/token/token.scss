@@ -32,6 +32,43 @@ $block-header-nav-icon-color: $theme-primary-color;
   }
 }
 
+.bi-token-nft-preview {
+  margin: 30px 0;
+  width: 100%;
+  max-width: 600px;
+  min-height: 300px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #f8f8f8;
+  border-radius: 8px;
+  overflow: hidden;
+  position: relative;
+
+  &__image {
+    width: 100%;
+    height: auto;
+    max-height: 600px;
+    object-fit: contain;
+
+    &--hidden {
+      display: none;
+    }
+  }
+
+  &__loader,
+  &__error {
+    position: absolute;
+    text-align: center;
+    color: #666666;
+    padding: 20px;
+  }
+
+  &__error {
+    color: #d32f2f;
+  }
+}
+
 .bi-token-info {
   display: grid;
   grid-gap: 30px;
@@ -75,6 +112,15 @@ $block-header-nav-icon-color: $theme-primary-color;
 @media screen and (max-width: $laptop-device-width) {
   .bi-token {
     padding: ($grid-offset-step * 5) ($grid-offset-step * 5);
+  }
+
+  .bi-token-nft-preview {
+    max-width: 100%;
+    min-height: 250px;
+
+    &__image {
+      max-height: 400px;
+    }
   }
 
   .bi-token-info {

@@ -1,5 +1,6 @@
 {
   "common": {
+    "loading": "Loading...",
     "block": {
       "adProofsRoot": "AD Proofs Root",
       "age": "Timestamp",
@@ -363,6 +364,11 @@
       "title": "Transaction",
       "subtitle": "View information about a ERGO transaction",
       "error-message": "Transaction with this ID was not found, or it has not entered Mempool yet"
+    },
+    "nft-viewer": {
+      "title": "NFT Viewer",
+      "metadata": "Metadata",
+      "image-load-error": "Failed to load image"
     }
   }
 }

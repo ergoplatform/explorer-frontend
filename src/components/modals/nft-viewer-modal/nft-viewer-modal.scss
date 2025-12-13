@@ -1,0 +1,167 @@
+@import '../../../assets/styles/base/variables';
+
+// #NFT VIEWER MODAL
+//-------------------------------------
+$nft-viewer-modal-bg-color: #ffffff;
+$nft-viewer-modal-border-color: #eeeeee;
+$nft-viewer-modal-text-color: $theme-primary-color;
+$nft-viewer-modal-label-color: #666666;
+
+.bi-nft-viewer-modal {
+  width: 90vw;
+  max-width: 800px;
+  max-height: 90vh;
+  overflow-y: auto;
+  padding: 30px;
+  background-color: $nft-viewer-modal-bg-color;
+
+  &__header {
+    margin-bottom: 20px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid $nft-viewer-modal-border-color;
+  }
+
+  &__title {
+    font-size: 24px;
+    font-weight: 600;
+    color: $nft-viewer-modal-text-color;
+    margin: 0;
+    word-wrap: break-word;
+  }
+
+  &__container {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+  }
+
+  &__image-container {
+    width: 100%;
+    min-height: 300px;
+    max-height: 500px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #f8f8f8;
+    border-radius: 8px;
+    overflow: hidden;
+    position: relative;
+  }
+
+  &__image {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    max-height: 500px;
+
+    &--hidden {
+      display: none;
+    }
+  }
+
+  &__image-loader,
+  &__image-error {
+    position: absolute;
+    text-align: center;
+    color: $nft-viewer-modal-label-color;
+    padding: 20px;
+  }
+
+  &__image-error {
+    color: #d32f2f;
+  }
+
+  &__details {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  &__token-info {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  &__info-item {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  &__info-label {
+    font-size: 12px;
+    font-weight: 600;
+    color: $nft-viewer-modal-label-color;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  &__info-value {
+    font-size: 14px;
+    color: $nft-viewer-modal-text-color;
+    word-wrap: break-word;
+
+    &--token-id {
+      font-family: monospace;
+      font-size: 12px;
+    }
+  }
+
+  &__metadata {
+    padding-top: 20px;
+    border-top: 1px solid $nft-viewer-modal-border-color;
+  }
+
+  &__metadata-title {
+    font-size: 18px;
+    font-weight: 600;
+    color: $nft-viewer-modal-text-color;
+    margin: 0 0 15px 0;
+  }
+
+  &__metadata-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  &__metadata-item {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  &__metadata-label {
+    font-size: 12px;
+    font-weight: 600;
+    color: $nft-viewer-modal-label-color;
+  }
+
+  &__metadata-value {
+    font-size: 14px;
+    color: $nft-viewer-modal-text-color;
+    word-wrap: break-word;
+  }
+}
+
+@media screen and (max-width: $mobile-device-width) {
+  .bi-nft-viewer-modal {
+    width: 95vw;
+    padding: 20px;
+    max-height: 95vh;
+
+    &__title {
+      font-size: 20px;
+    }
+
+    &__image-container {
+      min-height: 250px;
+      max-height: 400px;
+    }
+
+    &__image {
+      max-height: 400px;
+    }
+  }
+}
