@@ -13,7 +13,7 @@ import { NavbarMenuComponent } from '../navbar-menu/navbar-menu.component';
 
 import './navbar.scss';
 
-import { BurgerIcon, LogoIcon } from '../common/icons/common.icons';
+import { BurgerIcon, LogoIcon, GithubIcon } from '../common/icons/common.icons';
 
 interface NavbarState {
   isClient: boolean;
@@ -58,6 +58,15 @@ class Navbar extends React.Component<INavbarProps, NavbarState> {
 
           <div className="bi-navbar__switchers g-flex">
             <LanguageSwitcherComponent />
+            <a
+              className="bi-navbar__github-link"
+              href="https://github.com/ergoplatform/explorer-frontend"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="GitHub Repository"
+            >
+              <GithubIcon className="bi-navbar__github-icon" />
+            </a>
           </div>
         </div>
       </div>

@@ -55,6 +55,7 @@ import { ReactComponent as richListIcon } from '../../../assets/images/icons/ric
 import { ReactComponent as walletsIcon } from '../../../assets/images/icons/wallets.icon.svg';
 import { ReactComponent as watchIcon } from '../../../assets/images/icons/watch.icon.svg';
 import { ReactComponent as closeIcon } from '../../../assets/images/icons/close.icon.svg';
+import { ReactComponent as githubIcon } from '../../../assets/images/icons/github.icon.svg';
 import { ReactComponent as ergoWatchIcon } from '../../../assets/images/icons/graph.svg';
 
 interface IconProps {
@@ -279,4 +280,9 @@ export const WatchIcon = ({ className }: IconProps) => {
 
 export const CloseIcon = ({ className }: IconProps) => {
   return makeIcon(closeIcon, className);
+};
+
+
+export const GithubIcon = ({ className }: IconProps) => {
+  return makeIcon(githubIcon, className);
 };
