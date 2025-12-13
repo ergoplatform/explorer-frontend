@@ -10,7 +10,7 @@ const OraclePoolStatePageComponent = withRouter((props: any) => {
     },
   } = props;
 
-  if (id === 'xauerg') {
+  if (id === 'xauerg' || id === 'ergusd') {
     return <OraclePoolStateComponentV2 {...props} />;
   }
   return <OraclePoolStateComponent {...props} />;

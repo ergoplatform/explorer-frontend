@@ -102,7 +102,10 @@ export class AreaChartComponent extends React.PureComponent<IAreaChartProps> {
             hide={this.props.compact}
           />
 
-          <Tooltip content={this.renderTooltip} />
+          <Tooltip 
+            content={this.renderTooltip}
+            allowEscapeViewBox={{ x: false, y: false }}
+          />
 
           <Area
             type="linear"
