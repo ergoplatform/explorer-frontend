@@ -1,7 +1,5 @@
 @import '../../assets/styles/base/variables';
 
-// #Navbar menu
-//-------------------------------------
 $navbar-menu-mobile-background: #ffffff;
 $navbar-menu-mobile-color: #000000;
 $nav-dropdown-item: #333333;
@@ -27,8 +25,6 @@ $nav-dropdown-border: rgba(0, 0, 0, .1);
     display: none;
   }
 
-  // [ Components ]
-  //-------------------------------------
 
   @media screen and (max-width: $mobile-device-width) {
     display: none;
@@ -91,6 +87,7 @@ $nav-dropdown-border: rgba(0, 0, 0, .1);
 
         display: flex;
         order: -1;
+        align-items: center;
 
         .bi-environment-switcher {
           margin-left: auto;
