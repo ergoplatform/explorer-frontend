@@ -7,6 +7,7 @@ import {
 } from '../constants/struct.types';
 
 export const pools = {
+  ergusd: 'https://erg-usd-oracle-api.ergohost.io',
   xauerg: 'https://erg-xau-oracle-api.ergohost.io',
 };
 
