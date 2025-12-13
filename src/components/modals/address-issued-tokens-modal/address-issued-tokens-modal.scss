@@ -52,6 +52,17 @@ $address-issued-tokens-header-border-color: #eeeeee;
 
   &__row {
     border: 1px solid $address-issued-tokens-header-border-color;
+    transition: background-color 0.2s ease;
+
+    &--nft {
+      .bi-address-issued-tokens-modal__cell--token-id {
+        cursor: pointer;
+        
+        &:hover {
+          color: $theme-color-blue;
+        }
+      }
+    }
   }
 
   &__cell {
@@ -61,6 +72,18 @@ $address-issued-tokens-header-border-color: #eeeeee;
     &--header {
       font-weight: 600;
     }
+
+    &--token-id {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+  }
+
+  &__nft-badge {
+    font-size: 16px;
+    display: inline-flex;
+    align-items: center;
   }
 }
 

@@ -23,6 +23,7 @@ import { TokenActions } from 'src/actions/token.actions';
 import { GET_TOKEN_STRUCT } from 'src/constants/struct.types';
 import { CopyToClipboard } from 'react-copy-to-clipboard';
 import { Link } from 'react-router-dom';
+import { fetchNFTMetadata, getTokenImageUrl } from 'src/utils/nftHelpers';
 
 interface Props {
   lastLocation: Location;
@@ -42,8 +43,16 @@ interface Props {
   };
 }
 
+interface TokenState {
+  nftMetadata: any;
+  imageUrl: string | null;
+  imageLoading: boolean;
+  imageError: boolean;
+}
+
 class Token extends React.Component<
-  Props & RouteComponentProps<{ id: string }> & TokenActions & AppActions
+  Props & RouteComponentProps<{ id: string }> & TokenActions & AppActions,
+  TokenState
 > {
   prevLink = '';
 
@@ -51,15 +60,62 @@ class Token extends React.Component<
     super(props);
 
     this.renderComponent = this.renderComponent.bind(this);
+    this.state = {
+      nftMetadata: null,
+      imageUrl: null,
+      imageLoading: false,
+      imageError: false,
+    };
   }
 
-  componentDidMount(): void {
+  async componentDidMount(): Promise<void> {
     this.props.getTokenById({ id: this.props.match.params.id });
+    await this.loadNFTMetadata();
   }
 
   componentWillUnmount() {
     this.props.resetTokenStruct();
   }
+
+  async loadNFTMetadata(): Promise<void> {
+    const tokenId = this.props.match.params.id;
+    const metadata = await fetchNFTMetadata(tokenId);
+    
+    if (metadata) {
+      const imageUrl = getTokenImageUrl(metadata);
+      this.setState({
+        nftMetadata: metadata,
+        imageUrl,
+        imageLoading: !!imageUrl,
+      });
+    }
+  }
+
+  handleImageLoad = () => {
+    this.setState({ imageLoading: false, imageError: false });
+  };
+
+  handleImageError = () => {
+    this.setState({ imageLoading: false, imageError: true });
+  };
+
+  resolveIPFSUrl = (url: string): string => {
+    if (!url) return '';
+    if (url.startsWith('ipfs://')) {
+      return url.replace('ipfs://', 'https://ipfs.io/ipfs/');
+    }
+    return url;
+  };
+
+  isNFT = (): boolean => {
+    const { token } = this.props;
+    if (!token.data) return false;
+    
+    return (
+      token.data.emissionAmount === 1 &&
+      token.data.decimals === 0
+    ) || token.data.type === 'EIP-004' || token.data.type === 'EIP-0004';
+  };
 
   render(): JSX.Element {
     return (
@@ -125,6 +181,35 @@ class Token extends React.Component<
           <h2 className="bi-token-body__title">
             <FormattedMessage id="common.token.tokenOverview" />
           </h2>
+
+          {this.isNFT() && this.state.imageUrl && (
+            <div className="bi-token-nft-preview">
+              {this.state.imageLoading && !this.state.imageError && (
+                <div className="bi-token-nft-preview__loader">
+                  <FormattedMessage id="common.loading" />
+                </div>
+              )}
+              
+              {this.state.imageError && (
+                <div className="bi-token-nft-preview__error">
+                  Failed to load NFT image
+                </div>
+              )}
+
+              <img
+                src={this.resolveIPFSUrl(this.state.imageUrl)}
+                alt={this.props.token.data?.name || 'NFT'}
+                className={`bi-token-nft-preview__image ${
+                  this.state.imageLoading || this.state.imageError
+                    ? 'bi-token-nft-preview__image--hidden'
+                    : ''
+                }`}
+                onLoad={this.handleImageLoad}
+                onError={this.handleImageError}
+              />
+            </div>
+          )}
+
           <div className="bi-token-info">
             <div className="bi-token-info__item">
               <p className="bi-token-info__title">
